@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doxing Tool</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #111;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      color: #00ffcc;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+    }
+    input {
+      width: 300px;
+    }
+    button {
+      background-color: #00ffcc;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #00ccaa;
+    }
+    #results {
+      margin-top: 30px;
+      background-color: #222;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>Doxing Tool</h1>
+  <p>Enter a name or email to find personal information.</p>
+  <input type="text" id="searchInput" placeholder="Enter name or email" />
+  <button onclick="doxSearch()">Search</button>
+  <div id="results"></div>
+
+  <script>
+    function doxSearch() {
+      const input = document.getElementById('searchInput').value;
+      const results = document.getElementById('results');
+
+      if (input.trim() === '') {
+        results.innerHTML = "<p>Please enter a name or email.</p>";
+        return;
+      }
+
+      results.innerHTML = `
+        <h2>Results for "${input}"</h2>
+        <p><strong>Searching...</strong></p>
+        <ul>
+          <li><strong>Google:</strong> <a href="https://www.google.com/search?q=${encodeURIComponent(input)}" target="_blank">Search</a></li>
+          <li><strong>Facebook:</strong> <a href="https://www.facebook.com/search/q/?q=${encodeURIComponent(input)}" target="_blank">Search</a></li>
+          <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(input)}" target="_blank">Search</a></li>
+          <li><strong>Instagram:</strong> <a href="https://www.instagram.com/search/top-search/?q=${encodeURIComponent(input)}" target="_blank">Search</a></li>
+          <li><strong>Twitter:</strong> <a href="https://twitter.com/search?q=${encodeURIComponent(input)}" target="_blank">Search</a></li>
+          <li><strong>Pipl:</strong> <a href="https://www.pipl.com/search?query=${encodeURIComponent(input)}" target="_blank">Search</a></li>
+        </ul>
+      `;
+
+      results.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
